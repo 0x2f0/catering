@@ -1,9 +1,8 @@
 import { Hono } from "hono";
+import { health } from "./health";
 
-const app = new Hono();
+const app = new Hono({ strict: false });
 
-app.get("/", (c) => {
-	return c.text("Hello Hono!");
-});
+app.route("/", health);
 
 export default app;
