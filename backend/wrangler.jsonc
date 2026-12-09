@@ -8,7 +8,7 @@
 	],
 	"observability": {
 		"enabled": true,
-		"head_sampling_rate": 1
+		"head_sampling_rate": 0.25 // 1 out of 4
 	},
 	"d1_databases": [
 		{
