@@ -17,11 +17,21 @@ health.get("/ready", async (c) => {
 	if (dbStatus instanceof Error) {
 		c.status(503);
 
-		// TODO: somehow log the reason of the fail
-		// dbStatus.message??
+		console.error({
+			event: "DB",
+			type: "error",
+			error: dbStatus,
+			message: "Database is not reachable!!",
+		});
 
 		return c.json({ msg: "[DB] status check failed" });
 	}
+
+	console.log({
+		event: "DB",
+		type: "success",
+		message: "Database reached successfully!!",
+	});
 
 	return c.json({ msg: "Everything is fine" });
 });
