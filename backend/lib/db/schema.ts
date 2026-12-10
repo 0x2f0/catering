@@ -59,10 +59,61 @@ export const events = sqliteTable("events", {
 	dateTime: int({ mode: "timestamp" }).notNull(),
 	type: text().references(() => eventType.id),
 	serviceType: text().references(() => serviceType.id),
+	isComplete: int({ mode: "boolean" }).notNull().default(false),
+	isCancled: int({ mode: "boolean" }).notNull().default(false),
 });
 
 export const event_user = sqliteTable("event_people", {
 	eventId: text().references(() => events.id),
 	userId: text().references(() => people.id),
 	isContactPerson: int({ mode: "boolean" }).default(false).notNull(),
+});
+
+export const itemsType = sqliteTable("items_type", {
+	id: text()
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	name: text().notNull(),
+});
+
+export const itemsUnit = sqliteTable("items_unit", {
+	id: text()
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	name: text().notNull(),
+});
+
+export const items = sqliteTable("items", {
+	id: text()
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	name: text().notNull(),
+	unit: text()
+		.references(() => itemsUnit.id)
+		.notNull(),
+	type: text()
+		.references(() => itemsType.id)
+		.notNull(),
+});
+
+export const quote = sqliteTable("quote", {
+	id: text()
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	name: text().notNull(),
+});
+
+export const quoteList = sqliteTable("quote_list", {
+	id: text()
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	name: text().notNull(),
+	quoteId: text()
+		.notNull()
+		.references(() => quote.id),
+	itemId: text()
+		.references(() => items.id)
+		.notNull(),
+	isReturned: int({ mode: "boolean" }).notNull().default(false),
+	quantity: int().notNull().default(1),
 });
