@@ -1,6 +1,22 @@
 import { int, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export const userRole = sqliteTable("user_role", {
+export const user = sqliteTable("user", {
+	id: text()
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	authId: text().notNull(), // provided by google auth.
+	name: text().notNull(),
+	image: text(),
+	email: text().notNull(),
+	createdAt: int({ mode: "timestamp" }).notNull().default(new Date()),
+});
+
+export const userSession = sqliteTable("userSession", {
+	id: text().references(() => user.id),
+	createdAt: int({ mode: "timestamp" }).notNull().default(new Date()),
+});
+
+export const peopleRole = sqliteTable("user_role", {
 	id: text()
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
@@ -8,7 +24,7 @@ export const userRole = sqliteTable("user_role", {
 	isStaff: int({ mode: "boolean" }).default(false).notNull(),
 });
 
-export const users = sqliteTable("users", {
+export const people = sqliteTable("people", {
 	id: text()
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
@@ -16,7 +32,7 @@ export const users = sqliteTable("users", {
 	phoneNumber: int().notNull(),
 	image: text(),
 	role: text()
-		.references(() => userRole.id)
+		.references(() => peopleRole.id)
 		.notNull(),
 });
 
@@ -45,8 +61,8 @@ export const events = sqliteTable("events", {
 	serviceType: text().references(() => serviceType.id),
 });
 
-export const event_user = sqliteTable("event_user", {
+export const event_user = sqliteTable("event_people", {
 	eventId: text().references(() => events.id),
-	userId: text().references(() => users.id),
+	userId: text().references(() => people.id),
 	isContactPerson: int({ mode: "boolean" }).default(false).notNull(),
 });
