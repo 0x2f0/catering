@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { isDbReachable } from "../lib/db";
 
-export const health = new Hono().basePath("/health");
+export const health = new Hono();
 
 // checks the application is reachable.
 health.get("/live", (c) =>
@@ -33,5 +33,5 @@ health.get("/ready", async (c) => {
 		message: "Database reached successfully!!",
 	});
 
-	return c.json({ msg: "Everything is fine" });
+	return c.json({ msg: "Everything is fine!" });
 });

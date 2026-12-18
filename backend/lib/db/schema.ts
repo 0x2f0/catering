@@ -1,6 +1,6 @@
 import { int, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export const user = sqliteTable("user", {
+export const users = sqliteTable("users", {
 	id: text()
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
@@ -8,11 +8,6 @@ export const user = sqliteTable("user", {
 	name: text().notNull(),
 	image: text(),
 	email: text().notNull(),
-	createdAt: int({ mode: "timestamp" }).notNull().default(new Date()),
-});
-
-export const userSession = sqliteTable("userSession", {
-	id: text().references(() => user.id),
 	createdAt: int({ mode: "timestamp" }).notNull().default(new Date()),
 });
 
@@ -33,6 +28,9 @@ export const people = sqliteTable("people", {
 	image: text(),
 	role: text()
 		.references(() => peopleRole.id)
+		.notNull(),
+	addedBy: text()
+		.references(() => users.id)
 		.notNull(),
 });
 
