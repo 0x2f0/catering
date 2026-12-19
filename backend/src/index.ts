@@ -6,8 +6,6 @@ import { auth } from "./auth";
 const app = new Hono({ strict: false });
 const api = app.basePath("/api/v1");
 
-app.get("/", (c) => c.redirect("/app"));
-
 api.route("/health", health);
 api.route("/auth", auth);
 
